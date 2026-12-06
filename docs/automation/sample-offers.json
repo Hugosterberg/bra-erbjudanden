@@ -1,0 +1,5 @@
+[
+  {"id":"demo-1","title":"Demo","storeName":"DemoButik","code":"VINTER20","status":"published","endsAt":"2026-11-30T00:00:00Z","terms":null,"description":"","lastVerifiedAt":null,"feedbackPositive":1,"feedbackTotal":9},
+  {"id":"demo-2","title":"Demo","storeName":"DemoButik2","code":"HOST10","status":"published","endsAt":null,"terms":"Gäller till 31 oktober 2026","description":"","lastVerifiedAt":"2026-12-01T00:00:00Z","feedbackPositive":0,"feedbackTotal":0},
+  {"id":"demo-3","title":"Demo","storeName":"DemoButik3","code":"OK5","status":"published","endsAt":"2027-01-01T00:00:00Z","terms":null,"description":"","lastVerifiedAt":"2026-12-01T00:00:00Z","feedbackPositive":0,"feedbackTotal":0}
+]
