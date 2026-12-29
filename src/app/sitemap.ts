@@ -8,6 +8,9 @@ import { findActiveStores } from "@/features/stores/queries";
 import { hasIndexableContent } from "@/shared/lib/indexing";
 import { createAbsoluteUrl } from "@/shared/lib/seo";
 
+// Without this the sitemap is frozen at build time and new offers never reach it.
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [offers, stores, categories, articles] = await Promise.all([
     findActiveOffers(),
