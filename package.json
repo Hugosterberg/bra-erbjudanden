@@ -7,12 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
     "supabase": "node scripts/supabase-cli.mjs",
     "db:list": "node scripts/supabase-cli.mjs migration list",
     "db:push": "node scripts/supabase-cli.mjs db push",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning --import ./scripts/register-ts-resolver.mjs --test scripts/test-affiliate-import.mjs scripts/test-discovery.mjs scripts/test-revenue-foundation.mjs",
-    "test:import": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning --import ./scripts/register-ts-resolver.mjs --test scripts/test-affiliate-import.mjs",
-    "typecheck": "tsc --noEmit"
+    "test:import": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning --import ./scripts/register-ts-resolver.mjs --test scripts/test-affiliate-import.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",

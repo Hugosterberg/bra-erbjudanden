@@ -224,3 +224,43 @@ Never introduce new libraries without explaining why.
 Always prefer existing patterns over inventing new ones.
 
 Consistency is more important than cleverness.
+
+
+---
+
+# Commands
+
+Requires Node 24 and npm (CI uses the same). Put local secrets in `.env.local`; `.env*` is gitignored, never commit it.
+
+| Task | Command |
+|------|---------|
+| Install | `npm ci` |
+| Run dev server | `npm run dev` |
+| Build | `npm run build` |
+| Lint | `npm run lint` |
+| Typecheck | `npm run typecheck` |
+| Tests | `npm test` (node:test files in `scripts/test-*.mjs`) |
+| Supabase CLI wrapper | `npm run supabase -- <args>`, `npm run db:list` |
+
+Before opening a PR run lint, typecheck and tests. CI (`.github/workflows/ci.yml`) runs the same three on every PR and on pushes to main; a PR must be green.
+
+---
+
+# Conventions for changes
+
+- One small PR per change (aim for 200 changed lines or fewer), on a branch, never directly on main.
+- New business logic gets a test in `scripts/test-*.mjs`, added to the `test` script in `package.json`.
+- Database changes are new files in `supabase/migrations/` with a timestamp prefix, with RLS enabled.
+- Record non-obvious assumptions in `docs/ai/decisions.md`.
+- Public text is Swedish; code, comments and commit messages are English.
+
+---
+
+# Forbidden changes (need explicit approval from Hugo)
+
+- Pushing to main, deploying, or running `db:push` against production.
+- Editing or deleting existing migrations; add a new one instead.
+- Committing secrets, `.env*` files or service-role keys, or exposing them to client code.
+- Hardcoding affiliate links in UI, changing affiliate tracking or disclosure behaviour, or showing expired deals as active.
+- Changing `vercel.json` cron schedules, adding dependencies, or restructuring the project without explanation.
+- Sending newsletters or contacting customers or partners from code or scripts during development.
